@@ -4,16 +4,16 @@
 Output demo/mightygoto.gif
 
 Require jq
-Require python3
+Require glow
 
 Set Shell "bash"
 Set FontFamily "DejaVu Sans Mono"
 Set FontSize 19
-Set Width 1150
-Set Height 720
+Set Width 1300
+Set Height 820
 Set Padding 20
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 22ms
+Set TypingSpeed 30ms
 Set WindowBar Colorful
 Set WindowBarSize 36
 Set BorderRadius 8
@@ -77,6 +77,9 @@ Sleep 1.5s
 Type "find out -type f | sort"
 Enter
 Sleep 2s
-Type "$REPO/demo/page.sh out/g/leipzig-gophers/go-wasm/index.html"
+Type "clear"
+Enter
+Sleep 300ms
+Type "glow -w 100 out/g/leipzig-gophers/go-wasm/index.md"
 Enter
 Sleep 4s

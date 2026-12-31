@@ -5,16 +5,16 @@
 Output demo/year-2026.gif
 
 Require jq
-Require python3
+Require glow
 
 Set Shell "bash"
 Set FontFamily "DejaVu Sans Mono"
 Set FontSize 19
-Set Width 1150
-Set Height 720
+Set Width 1300
+Set Height 820
 Set Padding 20
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 22ms
+Set TypingSpeed 30ms
 Set WindowBar Colorful
 Set WindowBarSize 36
 Set BorderRadius 8
@@ -44,19 +44,22 @@ Type "mty event list leipzig-gophers"
 Enter
 Sleep 2.5s
 
-# --- what attendees said about #58 (all 5/5) ---
+# --- what attendees said about #60 (all 5/5) ---
 Type "clear"
 Enter
 Sleep 300ms
-Type "ID=$(mty event list leipzig-gophers --json | jq -r '.items[1].id')"
+Type "ID=$(mty event list leipzig-gophers --json | jq -r '.items[3].id')"
 Enter
 Sleep 1s
 Type "mty feedback list $ID"
 Enter
 Sleep 4s
 
-# --- and as the static site sees it ---
-Type "$REPO/demo/page.sh out/g/leipzig-gophers/agentic-coding-with-beads/index.html"
+# --- the page itself: date, venue, description, feedback ---
+Type "clear"
+Enter
+Sleep 300ms
+Type "glow -w 100 out/g/leipzig-gophers/nix-go-and-learning-with-llms/index.md"
 Enter
 Sleep 4s
 

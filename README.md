@@ -9,9 +9,11 @@ and [PLAN](../golang-leipzig.github.io/static/2026/PLAN.md) — small on purpose
 * email "login" (code is printed to the server log instead of mailed)
 * groups, events (draft → publish), RSVP, feedback (requires a `going` RSVP)
 * static site rendered on every mutation (`out/`), served by the same process
+* every page is also written as markdown, so terminals and agents can read it:
+  `glow out/g/leipzig-gophers/<event>/index.md`
 * JSON API under `/api/v1`, machine-readable CLI output via `--json`
 
-Not here yet: real email, tokens/scopes, photos, markdown, phases.
+Not here yet: real email, tokens/scopes, photos, markdown in descriptions, phases.
 
 ## Quickstart
 
@@ -31,6 +33,7 @@ $ ./bin/mty event publish <id>
 $ ./bin/mty rsvp <id>
 $ ./bin/mty feedback add <id> --text "great talks" --score 5
 $ curl -s localhost:8080/ | head              # the rendered site
+$ glow out/g/leipzig-gophers/go-wasm/index.md # the same page, for humans
 ```
 
 Open <http://127.0.0.1:8080/> for the site, `/api/v1/groups` for the API.
@@ -38,16 +41,19 @@ Open <http://127.0.0.1:8080/> for the site, `/api/v1/groups` for the API.
 ## Demo recordings
 
 `make demo` records two tapes with [VHS](https://github.com/charmbracelet/vhs)
-(needs `vhs`, `jq`, `python3`):
+(needs `vhs`, `jq`, `glow`):
 
 - `demo/mightygoto.gif` — the flow: fresh server on :8123, login, group, event,
-  publish, RSVP, feedback, rendered page, generated files.
+  publish, RSVP, feedback, the rendered page (as markdown via `glow`), generated files.
 - `demo/year-2026.gif` — the 2026 recap: a store seeded with the real season
   (`demo/data/2026`, see the README there), the six meetups via `mty`, feedback
-  for #58, the rendered page, then the year in numbers (`demo/year.sh`:
+  for #60, the #60 page with its description and feedback (`glow`), then the year
+  in numbers (`demo/year.sh`:
   6 meetups, 147 RSVPs, 152 joins, 800 → 895 members, 14 feedbacks all 5/5).
 
 Both start from scratch in `/tmp/mty-demo` and are safe to run repeatedly.
+The setup points `XDG_CONFIG_HOME` at `/tmp/mty-demo/cfg`, so a local `glow.yml`
+or `mty` token can't change the recording.
 Human-readable output is lightly colored (ANSI); `--no-color` (or `NO_COLOR=1`)
 turns that off, and pipes get plain text anyway.
 
