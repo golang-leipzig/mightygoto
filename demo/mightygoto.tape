@@ -13,7 +13,7 @@ Set Width 1300
 Set Height 820
 Set Padding 20
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 45ms
+Set TypingSpeed 60ms
 Set WindowBar Colorful
 Set WindowBarSize 36
 Set BorderRadius 8
@@ -39,47 +39,47 @@ Show
 # --- login (PoC: the one-time code is printed, not mailed) ---
 Type "mty login --email gopher@example.org"
 Enter
-Sleep 2s
+Sleep 3s
 
 # --- create a group ---
 Type "mty group create --name 'Leipzig Gophers' --slug leipzig-gophers --description 'Go user group in Leipzig' --tz Europe/Berlin"
 Enter
-Sleep 1s
+Sleep 2.5s
 
 # --- create an event as a draft ---
 Type "mty event create leipzig-gophers --title 'Go + WASM' --start '2026-02-19 19:00' --tz Europe/Berlin --mode hybrid --venue 'Basislager, Leipzig' --url https://meet.example/abc --description 'Two talks and pizza.' --json"
 Enter
-Sleep 2s
+Sleep 3.5s
 
 # --- drafts are visible to the owner only ---
 Type "mty event list leipzig-gophers"
 Enter
-Sleep 1s
+Sleep 3s
 Type "ID=$(mty event list leipzig-gophers --json | jq -r '.items[0].id')"
 Enter
-Sleep 1s
+Sleep 2s
 
 # --- publish, RSVP, feedback ---
 Type "mty event publish $ID"
 Enter
-Sleep 1s
+Sleep 2.5s
 Type "mty rsvp $ID"
 Enter
-Sleep 1s
+Sleep 2s
 Type "mty feedback add $ID --text 'great talks, would come again' --score 5"
 Enter
-Sleep 1s
+Sleep 2.5s
 Type "mty feedback list $ID"
 Enter
-Sleep 1.5s
+Sleep 3.5s
 
 # --- the site is static HTML, rendered on every write ---
 Type "find out -type f | sort"
 Enter
-Sleep 2s
+Sleep 4s
 Type "clear"
 Enter
 Sleep 300ms
 Type "glow -w 100 out/g/leipzig-gophers/go-wasm/index.md"
 Enter
-Sleep 4s
+Sleep 7s
