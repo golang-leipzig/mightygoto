@@ -1,0 +1,23 @@
+{{define "event.html"}}{{template "top" .Event.Title}}
+<article>
+<h1>{{.Event.Title}}</h1>
+<p class="meta">
+  <a href="/g/{{.Group.Slug}}/">{{.Group.Name}}</a> ·
+  <time datetime="{{.Event.StartsAt.Format "2006-01-02T15:04:05Z07:00"}}">{{fmtTime .Event.StartsAt .Event.TZ}}</time>
+  ({{.Event.TZ}}) · {{.Event.Mode}}
+</p>
+{{if .Event.Venue}}<p>{{.Event.Venue}}</p>{{end}}
+{{if .Event.OnlineURL}}<p><a href="{{.Event.OnlineURL}}" rel="nofollow noopener">Join online</a></p>{{end}}
+<p class="meta">{{.Going}} going</p>
+{{if .Event.Description}}<p>{{.Event.Description}}</p>{{end}}
+
+<h2>Feedback</h2>
+{{if .Feedback}}
+<ul class="list">
+{{range .Feedback}}
+  <li>{{if .Score}}<strong>{{.Score}}/5</strong> {{end}}{{.Text}}<span class="meta"> — {{.Author}}</span></li>
+{{end}}
+</ul>
+{{else}}<p class="meta">No feedback yet.</p>{{end}}
+</article>
+{{template "bottom"}}{{end}}

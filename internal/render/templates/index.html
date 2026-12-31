@@ -1,0 +1,22 @@
+{{define "index.html"}}{{template "top" "Home"}}
+<h1>Upcoming events</h1>
+{{if .Events}}
+<ul class="list">
+{{range .Events}}
+  <li>
+    <a href="/g/{{(index $.GroupsOf .GroupID).Slug}}/{{.Slug}}/">{{.Title}}</a>
+    <span class="meta">{{(index $.GroupsOf .GroupID).Name}} · {{fmtTime .StartsAt .TZ}}</span>
+  </li>
+{{end}}
+</ul>
+{{else}}<p class="meta">No published events yet.</p>{{end}}
+
+<h2>Groups</h2>
+{{if .Groups}}
+<ul class="list">
+{{range .Groups}}
+  <li><a href="/g/{{.Slug}}/">{{.Name}}</a> <span class="meta">{{.TZ}}</span></li>
+{{end}}
+</ul>
+{{else}}<p class="meta">No groups yet.</p>{{end}}
+{{template "bottom"}}{{end}}

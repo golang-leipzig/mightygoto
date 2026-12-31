@@ -1,0 +1,17 @@
+{{define "group.html"}}{{template "top" .Group.Name}}
+<h1>{{.Group.Name}}</h1>
+<p class="meta">{{.Group.TZ}} · {{.Members}} interested member(s)</p>
+{{if .Group.Description}}<p>{{.Group.Description}}</p>{{end}}
+
+<h2>Events</h2>
+{{if .Events}}
+<ul class="list">
+{{range .Events}}
+  <li>
+    <a href="/g/{{$.Group.Slug}}/{{.Slug}}/">{{.Title}}</a>
+    <span class="meta">{{fmtTime .StartsAt .TZ}} · {{.Mode}}</span>
+  </li>
+{{end}}
+</ul>
+{{else}}<p class="meta">No published events yet.</p>{{end}}
+{{template "bottom"}}{{end}}
