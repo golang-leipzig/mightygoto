@@ -35,6 +35,19 @@ $ curl -s localhost:8080/ | head              # the rendered site
 
 Open <http://127.0.0.1:8080/> for the site, `/api/v1/groups` for the API.
 
+## Demo recording
+
+`make demo` records the whole flow with [VHS](https://github.com/charmbracelet/vhs)
+into `demo/mightygoto.gif` (needs `vhs`, `jq`, `python3`). The tape starts a
+fresh server on port 8123, logs in, creates a group and an event, publishes,
+RSVPs, leaves feedback, then prints the rendered page as text and lists the
+generated static files. It is safe to run repeatedly.
+
+```console
+$ make demo            # -> demo/mightygoto.gif
+$ vhs publish demo/mightygoto.gif   # optional: shareable URL
+```
+
 ## Layout
 
 ```

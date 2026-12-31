@@ -23,3 +23,7 @@ run: build
 
 clean:
 	rm -rf $(BIN) data out
+
+demo: build
+	@mkdir -p demo
+	vhs demo/mightygoto.tape

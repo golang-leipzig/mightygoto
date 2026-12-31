@@ -265,8 +265,8 @@ func cmdEvent(g *globals, args []string) {
 		var v struct{ Items []event }
 		must(json.Unmarshal(out, &v))
 		for _, e := range v.Items {
-			fmt.Printf("%s  %-30s %-20s %s\n", e.StartsAt.Format("2006-01-02 15:04"),
-				e.Title, e.Slug, e.ID)
+			fmt.Printf("%s  %-10s %-28s %-18s %s\n", e.StartsAt.Format("2006-01-02 15:04"),
+				"["+e.Status+"]", e.Title, e.Slug, e.ID)
 		}
 	case "publish":
 		fs := flag.NewFlagSet("event publish", flag.ExitOnError)
