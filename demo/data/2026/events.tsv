@@ -1,0 +1,7 @@
+slug	starts_at	title	mode	venue	url	going	description
+downhill-simplex	2026-01-27T19:00:00+01:00	#57 Downhill-Simplex (Go + WASM)	hybrid	Basislager, Peterssteinweg 14, Leipzig		21	Karl Breuer on the OnlyOffice NLP Solver: Nelder-Mead optimization, context-free grammars and WebAssembly in a spreadsheet.
+agentic-coding-with-beads	2026-03-31T19:00:00+02:00	#58 Agentic Coding with Beads	hybrid	Basislager, Peterssteinweg 14, Leipzig		45	Akim Zmerli on beads, a local graph-based issue tracker used as agent memory, and the ups and downs of agentic coding.
+secure-agentic-coding-with-yoloai	2026-04-28T19:00:00+02:00	#59 Secure Agentic Coding with yoloAI	hybrid	Basislager, Peterssteinweg 14, Leipzig		13	Karl Stenerud on yoloAI: sandboxing coding agents with docker, podman, gVisor, kata and firecracker, plus a wordle in Go.
+nix-go-and-learning-with-llms	2026-05-26T19:00:00+02:00	#60 Nix, Go and learning with LLMs	hybrid	Basislager, Peterssteinweg 14, Leipzig		39	Maxime on Nix derivations and LLM-assisted active learning; slides and a recording on YouTube.
+everything-is-open-source	2026-06-16T19:00:00+02:00	Rust x Go: Everything is Open Source	in_person	Basislager, Peterssteinweg 14, Leipzig		2	Joint Rust and Go meetup: an interactive workshop on binary analysis with agents. In summer 2026 all software looks like open source.
+software-discovery	2026-10-27T19:00:00+01:00	#61 Software Discovery	in_person	Klaustor Coworking, Halle (Saale)		13	Abroad meetup in Halle: software discovery and silt, a port of a Rust patent-search tool to Go.

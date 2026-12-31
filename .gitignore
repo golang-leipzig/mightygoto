@@ -1,6 +1,6 @@
-bin/
-data/
-out/
+/bin/
+/data/
+/out/
 demo/*.gif
 demo/*.mp4
 demo/*.webm

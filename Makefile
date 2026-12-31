@@ -7,6 +7,7 @@ build:
 	mkdir -p $(BIN)
 	go build -o $(BIN)/mtyd ./cmd/mtyd
 	go build -o $(BIN)/mty ./cmd/mty
+	go build -o $(BIN)/mty-seed2026 ./demo/seed2026
 
 test:
 	go test ./...
@@ -27,3 +28,4 @@ clean:
 demo: build
 	@mkdir -p demo
 	vhs demo/mightygoto.tape
+	vhs demo/year-2026.tape

@@ -15,7 +15,7 @@
 {{if .Feedback}}
 <ul class="list">
 {{range .Feedback}}
-  <li>{{if .Score}}<strong>{{.Score}}/5</strong> {{end}}{{.Text}}<span class="meta"> — {{.Author}}</span></li>
+  <li>{{if .Score}}<strong>{{.Score}}/5</strong> {{end}}{{if .Text}}{{.Text}}{{else}}(no comment){{end}}<span class="meta"> — {{.Author}}</span></li>
 {{end}}
 </ul>
 {{else}}<p class="meta">No feedback yet.</p>{{end}}

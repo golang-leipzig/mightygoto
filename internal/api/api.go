@@ -207,13 +207,13 @@ func (s *Server) handleGroupEvents(w http.ResponseWriter, r *http.Request) {
 	}
 	// Drafts are visible to the group owner (the CLI needs to see what it created).
 	u, _ := s.userFor(r)
-	events := []*store.Event{}
+	items := []eventView{}
 	for _, e := range s.db.EventsByGroup(g.ID) {
 		if e.Status == "published" || (u != nil && g.OwnerID == u.ID) {
-			events = append(events, e)
+			items = append(items, eventView{e, s.db.GoingCount(e.ID)})
 		}
 	}
-	writeJSON(w, 200, map[string]any{"items": events})
+	writeJSON(w, 200, map[string]any{"items": items})
 }
 
 // userFor resolves the bearer token if present, without failing the request.
@@ -322,9 +322,35 @@ func (s *Server) handleRSVP(w http.ResponseWriter, r *http.Request, u *store.Use
 	writeJSON(w, 200, map[string]any{"rsvp": rs, "suggest_join": false})
 }
 
+// eventView is an event plus the public "going" count.
+type eventView struct {
+	*store.Event
+	Going int `json:"going"`
+}
+
 func (s *Server) handleFeedbackList(w http.ResponseWriter, r *http.Request) {
-	items := s.db.FeedbackForEvent(r.PathValue("id"))
+	items := []feedbackView{}
+	for _, f := range s.db.FeedbackForEvent(r.PathValue("id")) {
+		items = append(items, feedbackView{f, s.author(f.UserID)})
+	}
 	writeJSON(w, 200, map[string]any{"items": items})
+}
+
+// feedbackView keeps the author pseudonymous: display name if set, else email.
+type feedbackView struct {
+	*store.Feedback
+	Author string `json:"author"`
+}
+
+func (s *Server) author(userID string) string {
+	u, ok := s.db.UserByID(userID)
+	if !ok {
+		return "anonymous"
+	}
+	if u.Name != "" {
+		return u.Name
+	}
+	return u.Email
 }
 
 func (s *Server) handleFeedbackCreate(w http.ResponseWriter, r *http.Request, u *store.User) {

@@ -265,8 +265,8 @@ func cmdEvent(g *globals, args []string) {
 		var v struct{ Items []event }
 		must(json.Unmarshal(out, &v))
 		for _, e := range v.Items {
-			fmt.Printf("%s  %-10s %-28s %-18s %s\n", e.StartsAt.Format("2006-01-02 15:04"),
-				"["+e.Status+"]", e.Title, e.Slug, e.ID)
+			fmt.Printf("%s  %-11s %3d going  %s\n", e.StartsAt.Format("2006-01-02 15:04"),
+				"["+e.Status+"]", e.Going, e.Title)
 		}
 	case "publish":
 		fs := flag.NewFlagSet("event publish", flag.ExitOnError)
@@ -355,13 +355,18 @@ func cmdFeedback(g *globals, args []string) {
 		var v struct {
 			Items []struct {
 				UserID string `json:"user_id"`
+				Author string `json:"author"`
 				Text   string
 				Score  int
 			}
 		}
 		must(json.Unmarshal(out, &v))
 		for _, f := range v.Items {
-			fmt.Printf("%d/5  %s  (%s)\n", f.Score, f.Text, f.UserID)
+			text := f.Text
+			if text == "" {
+				text = "(no comment)"
+			}
+			fmt.Printf("%d/5  %s  (%s)\n", f.Score, text, f.Author)
 		}
 	default:
 		die("unknown feedback subcommand %q", sub)
@@ -448,6 +453,7 @@ type event struct {
 	ID, Slug, Title, Status, Mode, Venue, TZ string
 	OnlineURL                                string    `json:"online_url"`
 	StartsAt                                 time.Time `json:"starts_at"`
+	Going                                    int       `json:"going"`
 }
 
 func parseStart(s, tz string) (string, error) {
