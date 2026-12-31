@@ -70,3 +70,11 @@ Sleep 500ms
 Type "$REPO/demo/year.sh $REPO/demo/data/2026"
 Enter
 Sleep 9s
+
+# --- what this is ---
+Type "clear"
+Enter
+Sleep 300ms
+Type "mty about"
+Enter
+Sleep 7s

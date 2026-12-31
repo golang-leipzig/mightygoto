@@ -12,6 +12,7 @@ and [PLAN](../golang-leipzig.github.io/static/2026/PLAN.md) — small on purpose
 * every page is also written as markdown, so terminals and agents can read it:
   `glow out/g/leipzig-gophers/<event>/index.md`
 * JSON API under `/api/v1`, machine-readable CLI output via `--json`
+* `mty about` — what this is, with the obligatory ASCII art
 
 Not here yet: real email, tokens/scopes, photos, markdown in descriptions, phases.
 
@@ -44,12 +45,14 @@ Open <http://127.0.0.1:8080/> for the site, `/api/v1/groups` for the API.
 (needs `vhs`, `jq`, `glow`):
 
 - `demo/mightygoto.gif` — the flow: fresh server on :8123, login, group, event,
-  publish, RSVP, feedback, the rendered page (as markdown via `glow`), generated files.
+  publish, RSVP, feedback, the rendered page (as markdown via `glow`), generated
+  files, and `mty about` as the outro.
 - `demo/year-2026.gif` — the 2026 recap: a store seeded with the real season
   (`demo/data/2026`, see the README there), the six meetups via `mty`, feedback
   for #60, the #60 page with its description and feedback (`glow`), then the year
   in numbers (`demo/year.sh`:
-  6 meetups, 147 RSVPs, 152 joins, 800 → 895 members, 14 feedbacks all 5/5).
+  6 meetups, 147 RSVPs, 152 joins, 800 → 895 members, 14 feedbacks all 5/5), then
+  `mty about`.
 
 Both start from scratch in `/tmp/mty-demo` and are safe to run repeatedly.
 The setup points `XDG_CONFIG_HOME` at `/tmp/mty-demo/cfg`, so a local `glow.yml`

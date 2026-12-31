@@ -83,3 +83,11 @@ Sleep 300ms
 Type "glow -w 100 out/g/leipzig-gophers/go-wasm/index.md"
 Enter
 Sleep 7s
+
+# --- what this is ---
+Type "clear"
+Enter
+Sleep 300ms
+Type "mty about"
+Enter
+Sleep 8s

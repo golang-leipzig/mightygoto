@@ -76,6 +76,8 @@ func main() {
 		cmdRSVP(g, args)
 	case "feedback":
 		cmdFeedback(g, args)
+	case "about":
+		cmdAbout(g, args)
 	case "version", "-v", "--version":
 		fmt.Println(version)
 	case "help", "-h", "--help":
@@ -101,6 +103,7 @@ func usage() {
   mty rsvp ID [--no]
   mty feedback add ID [--text TEXT] [--score 1-5]
   mty feedback list ID
+  mty about
 
 Global flags (any command): --json  --api URL  --no-color
 Environment: MTY_API, MTY_TOKEN, NO_COLOR
@@ -144,6 +147,64 @@ func cmdLogin(g *globals, args []string) {
 		return
 	}
 	fmt.Printf("logged in as %v (token stored in %s)\n", v.User["email"], tokenPath())
+}
+
+// The about screen: a small "mty" wordmark and the short version of what
+// mightygoto is. The art is plain ASCII/box drawing so it survives any font.
+var aboutArt = []string{
+	` ▄▄▄▄▄  ▄▄█▄▄  ▄   ▄`,
+	` █ █ █    █    ▀▄ ▄▀`,
+	` █ █ █    █     █▄█`,
+	` █ █ █    ▀▄▄   ▀█`,
+}
+
+const aboutSource = "https://github.com/golang-leipzig/mightygoto"
+
+var aboutBlurb = []string{
+	"Run a Go user group from the terminal: the CLI writes through an API,",
+	"every page is written as static HTML (plus a markdown twin) on each",
+	"change, and the website only ever reads files.",
+	"",
+	"This is a proof of concept: the group, the events and the people these",
+	"commands show are made up.",
+}
+
+func cmdAbout(g *globals, args []string) {
+	fs := flag.NewFlagSet("about", flag.ExitOnError)
+	g.register(fs)
+	must(fs.Parse(args))
+	if g.asJSON {
+		printJSON(map[string]any{
+			"name":      "mightygoto",
+			"cli":       "mty",
+			"version":   version,
+			"tagline":   "a hypothetical user group tool",
+			"language":  "Go",
+			"generated": true,
+			"source":    aboutSource,
+		})
+		return
+	}
+	fmt.Println()
+	for _, line := range aboutArt {
+		fmt.Println("  " + g.paint(cCyan, line))
+	}
+	fmt.Println()
+	fmt.Printf("  %s — %s\n",
+		g.paint(cBold, "mightygoto"),
+		g.paint(cDim, "a hypothetical user group tool"))
+	fmt.Println()
+	for _, line := range aboutBlurb {
+		if line == "" {
+			fmt.Println()
+			continue
+		}
+		fmt.Println("  " + line)
+	}
+	fmt.Println()
+	fmt.Printf("  Written in Go, %s\n", g.paint(cBold, "100% generated"))
+	fmt.Printf("  %s\n", g.paint(cCyan, aboutSource))
+	fmt.Println()
 }
 
 func cmdWhoami(g *globals, args []string) {
