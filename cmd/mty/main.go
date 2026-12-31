@@ -151,12 +151,13 @@ func cmdLogin(g *globals, args []string) {
 
 // The about screen: a small "mty" wordmark and the short version of what
 // mightygoto is. The art is plain ASCII/box drawing so it survives any font.
-var aboutArt = []string{
-	` ▄▄▄▄▄  ▄▄█▄▄  ▄   ▄`,
-	` █ █ █    █    ▀▄ ▄▀`,
-	` █ █ █    █     █▄█`,
-	` █ █ █    ▀▄▄   ▀█`,
-}
+var aboutArt = []string{`
+▄▄▄      ▄▄▄ ▄▄▄▄▄▄▄▄▄ ▄▄▄   ▄▄▄
+████▄  ▄████ ▀▀▀███▀▀▀ ███   ███
+███▀████▀███    ███    ▀███▄███▀
+███  ▀▀  ███    ███      ▀███▀
+███      ███    ███       ███
+`}
 
 const aboutSource = "https://github.com/golang-leipzig/mightygoto"
 

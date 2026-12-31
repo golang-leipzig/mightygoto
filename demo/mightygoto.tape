@@ -90,4 +90,4 @@ Enter
 Sleep 300ms
 Type "mty about"
 Enter
-Sleep 8s
+Sleep 13s
