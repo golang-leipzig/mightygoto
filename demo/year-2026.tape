@@ -44,18 +44,16 @@ Type "mty event list leipzig-gophers"
 Enter
 Sleep 2.5s
 
-# --- one meetup in full, straight from the API ---
-Type "mty event list leipzig-gophers --json | jq '.items[3]'"
-Enter
-Sleep 3s
-
 # --- what attendees said about #58 (all 5/5) ---
+Type "clear"
+Enter
+Sleep 300ms
 Type "ID=$(mty event list leipzig-gophers --json | jq -r '.items[1].id')"
 Enter
 Sleep 1s
 Type "mty feedback list $ID"
 Enter
-Sleep 3s
+Sleep 4s
 
 # --- and as the static site sees it ---
 Type "$REPO/demo/page.sh out/g/leipzig-gophers/agentic-coding-with-beads/index.html"

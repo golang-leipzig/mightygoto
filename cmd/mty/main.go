@@ -17,13 +17,43 @@ import (
 const version = "mty 0.1.0-poc"
 
 type globals struct {
-	asJSON bool
-	api    string
+	asJSON  bool
+	api     string
+	noColor bool
 }
 
 func (g *globals) register(fs *flag.FlagSet) {
 	fs.BoolVar(&g.asJSON, "json", false, "machine-readable JSON output")
 	fs.StringVar(&g.api, "api", envOr("MTY_API", "http://127.0.0.1:8080"), "API base URL")
+	fs.BoolVar(&g.noColor, "no-color", false, "disable ANSI colors")
+}
+
+// --- colors (minimal, only for humans) ---
+
+const (
+	cBold   = "1"
+	cScore  = "1;32"
+	cDim    = "2"
+	cGreen  = "32"
+	cYellow = "33"
+	cCyan   = "36"
+)
+
+// paint wraps s in an ANSI color, unless colors are disabled.
+func (g *globals) paint(code, s string) string {
+	if g.noColor || !colorEnabled() {
+		return s
+	}
+	return "\x1b[" + code + "m" + s + "\x1b[0m"
+}
+
+// colorEnabled follows NO_COLOR and only colors a terminal.
+func colorEnabled() bool {
+	if os.Getenv("NO_COLOR") != "" {
+		return false
+	}
+	fi, err := os.Stdout.Stat()
+	return err == nil && fi.Mode()&os.ModeCharDevice != 0
 }
 
 func main() {
@@ -72,8 +102,8 @@ func usage() {
   mty feedback add ID [--text TEXT] [--score 1-5]
   mty feedback list ID
 
-Global flags (any command): --json  --api URL
-Environment: MTY_API, MTY_TOKEN
+Global flags (any command): --json  --api URL  --no-color
+Environment: MTY_API, MTY_TOKEN, NO_COLOR
 `)
 }
 
@@ -194,8 +224,9 @@ func cmdGroup(g *globals, args []string) {
 			Members int   `json:"member_count"`
 		}
 		must(json.Unmarshal(out, &v))
-		fmt.Printf("%s (%s)\n%s\n%s · %d member(s)\n", v.Group.Name, v.Group.Slug,
-			v.Group.Description, v.Group.TZ, v.Members)
+		fmt.Printf("%s %s\n%s\n%s\n", g.paint(cBold, v.Group.Name),
+			g.paint(cDim, "("+v.Group.Slug+")"), v.Group.Description,
+			g.paint(cDim, fmt.Sprintf("%s · %d member(s)", v.Group.TZ, v.Members)))
 	default:
 		die("unknown group subcommand %q", sub)
 	}
@@ -265,8 +296,15 @@ func cmdEvent(g *globals, args []string) {
 		var v struct{ Items []event }
 		must(json.Unmarshal(out, &v))
 		for _, e := range v.Items {
-			fmt.Printf("%s  %-11s %3d going  %s\n", e.StartsAt.Format("2006-01-02 15:04"),
-				"["+e.Status+"]", e.Going, e.Title)
+			status := fmt.Sprintf("%-11s", "["+e.Status+"]")
+			if e.Status == "published" {
+				status = g.paint(cGreen, status)
+			} else {
+				status = g.paint(cYellow, status)
+			}
+			fmt.Printf("%s  %s  %s  %s\n",
+				g.paint(cDim, e.StartsAt.Format("2006-01-02 15:04")),
+				status, g.paint(cCyan, fmt.Sprintf("%3d going", e.Going)), e.Title)
 		}
 	case "publish":
 		fs := flag.NewFlagSet("event publish", flag.ExitOnError)
@@ -361,12 +399,15 @@ func cmdFeedback(g *globals, args []string) {
 			}
 		}
 		must(json.Unmarshal(out, &v))
-		for _, f := range v.Items {
-			text := f.Text
-			if text == "" {
-				text = "(no comment)"
+		if len(v.Items) == 0 {
+			fmt.Println(g.paint(cDim, "no feedback yet"))
+			return
+		}
+		for i, f := range v.Items {
+			if i > 0 {
+				fmt.Println()
 			}
-			fmt.Printf("%d/5  %s  (%s)\n", f.Score, text, f.Author)
+			g.printFeedback(f.Score, f.Text, f.Author)
 		}
 	default:
 		die("unknown feedback subcommand %q", sub)
@@ -570,4 +611,42 @@ func must(err error) {
 func die(format string, a ...any) {
 	fmt.Fprintf(os.Stderr, "error: "+format+"\n", a...)
 	os.Exit(1)
+}
+
+// printFeedback prints one entry with the score, the text wrapped to a
+// readable width and the (pseudonymous) author on its own line.
+func (g *globals) printFeedback(score int, text, author string) {
+	const width = 84
+	indent := strings.Repeat(" ", 7)
+
+	if text == "" {
+		fmt.Printf("  %s  %s\n", g.paint(cScore, fmt.Sprintf("%d/5", score)), g.paint(cDim, "(no comment)"))
+	} else {
+		line, first := "", true
+		flush := func() {
+			if line == "" {
+				return
+			}
+			if first {
+				fmt.Printf("  %s  %s\n", g.paint(cScore, fmt.Sprintf("%d/5", score)), line)
+				first = false
+			} else {
+				fmt.Printf("%s%s\n", indent, line)
+			}
+			line = ""
+		}
+		for _, word := range strings.Fields(text) {
+			switch {
+			case line == "":
+				line = word
+			case len(line)+1+len(word) <= width:
+				line += " " + word
+			default:
+				flush()
+				line = word
+			}
+		}
+		flush()
+	}
+	fmt.Printf("%s%s\n", indent, g.paint(cDim, "— "+author))
 }

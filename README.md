@@ -43,12 +43,13 @@ Open <http://127.0.0.1:8080/> for the site, `/api/v1/groups` for the API.
 - `demo/mightygoto.gif` — the flow: fresh server on :8123, login, group, event,
   publish, RSVP, feedback, rendered page, generated files.
 - `demo/year-2026.gif` — the 2026 recap: a store seeded with the real season
-  (`demo/data/2026`, see the README there), the six meetups via `mty`, one
-  meetup's JSON, feedback for #58, the rendered page, then the year in numbers
-  (`demo/year.sh`: 6 meetups, 147 RSVPs, 152 joins, 800 → 895 members,
-  14 feedbacks all 5/5).
+  (`demo/data/2026`, see the README there), the six meetups via `mty`, feedback
+  for #58, the rendered page, then the year in numbers (`demo/year.sh`:
+  6 meetups, 147 RSVPs, 152 joins, 800 → 895 members, 14 feedbacks all 5/5).
 
 Both start from scratch in `/tmp/mty-demo` and are safe to run repeatedly.
+Human-readable output is lightly colored (ANSI); `--no-color` (or `NO_COLOR=1`)
+turns that off, and pipes get plain text anyway.
 
 ```console
 $ make demo                          # -> demo/mightygoto.gif, demo/year-2026.gif
