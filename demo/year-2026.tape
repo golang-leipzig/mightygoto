@@ -14,7 +14,7 @@ Set Width 1300
 Set Height 820
 Set Padding 20
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 30ms
+Set TypingSpeed 45ms
 Set WindowBar Colorful
 Set WindowBarSize 36
 Set BorderRadius 8
